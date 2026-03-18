@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Life in Motion</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parchment: #F8F3E8;
+  --cream: #FDFAF3;
+  --brown-dark: #2C1A0F;
+  --brown-mid: #5C3A1A;
+  --terracotta: #C4622D;
+  --terracotta-light: #E07842;
+  --gold: #C8901A;
+  --teal: #2B6777;
+  --teal-light: #3E8FA3;
+  --sage: #5F8A68;
+  --wine: #7A2E3A;
+  --border: #DDD0BB;
+  --card-bg: #FFFDF8;
+  --shadow: rgba(44,26,15,0.10);
+  --map-ocean: #C6DEEE;
+  --map-land: #EBE0CA;
+  --map-land-stroke: #C8B490;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--parchment); color:var(--brown-dark); font-family:'Lora',serif; overflow-x:hidden; }
+
+/* ── HERO ──────────────────────────────────── */
+.hero {
+  position:relative; min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  padding:80px 24px; background:var(--cream); overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 15% 60%, rgba(196,98,45,.09) 0%, transparent 55%),
+             radial-gradient(ellipse at 85% 25%, rgba(43,103,119,.09) 0%, transparent 55%),
+             radial-gradient(ellipse at 50% 90%, rgba(200,144,26,.06) 0%, transparent 50%);
+}
+.hero-frame {
+  position:absolute; inset:24px;
+  border:1.5px solid var(--border); pointer-events:none; border-radius:2px;
+}
+.hero-corner { position:absolute; width:28px; height:28px; border-color:var(--terracotta); border-style:solid; }
+.tl { top:24px; left:24px; border-width:2px 0 0 2px; }
+.tr { top:24px; right:24px; border-width:2px 2px 0 0; }
+.bl { bottom:24px; left:24px; border-width:0 0 2px 2px; }
+.br { bottom:24px; right:24px; border-width:0 2px 2px 0; }
+.hero-eyebrow {
+  font-family:'Lora',serif; font-size:.72rem; letter-spacing:.38em;
+  text-transform:uppercase; color:var(--terracotta); margin-bottom:22px;
+  opacity:0; animation:fadeUp 1s ease forwards .3s;
+}
+.hero-title {
+  font-family:'Abril Fatface',serif; font-size:clamp(3.8rem,11vw,9.5rem);
+  color:var(--brown-dark); line-height:.95; letter-spacing:-.02em;
+  opacity:0; animation:fadeUp 1s ease forwards .5s;
+}
+.hero-title .accent { color:var(--terracotta); }
+.hero-sub {
+  font-family:'Playfair Display',serif; font-style:italic;
+  font-size:clamp(1.05rem,2.4vw,1.55rem); color:var(--brown-mid);
+  margin-top:26px; max-width:660px; line-height:1.65;
+  opacity:0; animation:fadeUp 1s ease forwards .7s;
+}
+.hero-pills {
+  display:flex; flex-wrap:wrap; gap:12px; justify-content:center;
+  margin-top:38px; opacity:0; animation:fadeUp 1s ease forwards .9s;
+}
+.pill {
+  padding:9px 22px; border-radius:40px; font-size:.8rem;
+  letter-spacing:.06em; font-family:'Lora',serif;
+}
+.pill-solid { background:var(--terracotta); color:#fff; }
+.pill-outline { border:1.5px solid var(--teal); color:var(--teal); background:transparent; }
+.scroll-cue {
+  position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  opacity:0; animation:fadeUp 1s ease forwards 1.2s;
+}
+.scroll-cue span { font-size:.65rem; letter-spacing:.22em; text-transform:uppercase; color:var(--brown-mid); opacity:.55; }
+.scroll-line { width:1px; height:44px; background:linear-gradient(to bottom,var(--terracotta),transparent); animation:pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:.3;transform:scaleY(.8)} 50%{opacity:1;transform:scaleY(1)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── MAP SECTION ──────────────────────────── */
+.map-wrap { background:var(--cream); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:72px 0 56px; }
+.map-inner { max-width:1300px; margin:0 auto; padding:0 36px; }
+.map-svg-container { margin-top:40px; border-radius:10px; overflow:hidden; box-shadow:0 6px 40px var(--shadow); }
+.map-svg-container svg { width:100%; display:block; }
+
+/* ── STATS BAR ──────────────────────────── */
+.stats-bar { background:var(--brown-dark); padding:56px 36px; }
+.stats-inner { max-width:1300px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:36px; text-align:center; }
+.stat { display:flex; flex-direction:column; align-items:center; gap:8px; }
+.stat-n { font-family:'Abril Fatface',serif; font-size:3.2rem; color:var(--terracotta); line-height:1; }
+.stat-l { font-family:'Lora',serif; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(255,255,255,.55); line-height:1.4; }
+
+/* ── SHARED SECTION TYPOGRAPHY ──────────── */
+.sec { padding:76px 36px; max-width:1300px; margin:0 auto; }
+.sec-label { font-size:.68rem; letter-spacing:.36em; text-transform:uppercase; color:var(--terracotta); margin-bottom:10px; font-family:'Lora',serif; }
+.sec-title { font-family:'Abril Fatface',serif; font-size:clamp(2.2rem,4.8vw,3.8rem); color:var(--brown-dark); line-height:1.05; margin-bottom:14px; }
+.sec-intro { font-family:'Playfair Display',serif; font-style:italic; font-size:1.08rem; color:var(--brown-mid); max-width:660px; line-height:1.7; }
+
+/* ── THEMES GRID ──────────────────────── */
+.themes { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:50px; }
+@media(max-width:900px){ .themes{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:580px){ .themes{grid-template-columns:1fr} }
+.tcard {
+  background:var(--card-bg); border:1px solid var(--border); border-radius:12px;
+  padding:28px 24px; position:relative; overflow:hidden;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.tcard:hover { transform:translateY(-5px); box-shadow:0 18px 48px var(--shadow); }
+.tcard::after { content:''; position:absolute; top:0; left:0; right:0; height:4px; }
+.tcard.run::after { background:var(--terracotta); }
+.tcard.mount::after { background:var(--teal); }
+.tcard.ocean::after { background:#1B6B9E; }
+.tcard.wild::after { background:var(--sage); }
+.tcard.culture::after { background:var(--gold); }
+.tcard.road::after { background:var(--wine); }
+.tcard-icon { font-size:2.2rem; margin-bottom:14px; display:block; }
+.tcard-title { font-family:'Playfair Display',serif; font-weight:700; font-size:1.35rem; margin-bottom:10px; color:var(--brown-dark); }
+.tcard-desc { font-size:.86rem; color:var(--brown-mid); line-height:1.55; margin-bottom:14px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.chip { background:var(--parchment); border:1px solid var(--border); padding:4px 12px; border-radius:20px; font-size:.74rem; color:var(--brown-mid); font-family:'Lora',serif; }
+
+/* ── CONTINENT SECTIONS ──────────────── */
+.continent-wrap { border-top:1px solid var(--border); }
+.cont-header { display:flex; align-items:flex-end; gap:24px; margin-bottom:48px; }
+.cont-num { font-family:'Abril Fatface',serif; font-size:7.5rem; color:var(--border); line-height:.85; letter-spacing:-.04em; flex-shrink:0; }
+.cont-text {}
+.cont-name { font-family:'Abril Fatface',serif; font-size:clamp(2.2rem,4.5vw,4rem); color:var(--brown-dark); line-height:1; }
+.cont-tag { font-family:'Playfair Display',serif; font-style:italic; font-size:1.1rem; color:var(--brown-mid); margin-top:8px; }
+.country-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:22px; }
+.ccard { background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:22px; transition:box-shadow .3s; }
+.ccard:hover { box-shadow:0 8px 28px var(--shadow); }
+.ccard-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.cflag { font-size:1.9rem; line-height:1; }
+.cname { font-family:'Playfair Display',serif; font-size:1.2rem; font-weight:700; color:var(--brown-dark); }
+.exp-list { list-style:none; display:flex; flex-direction:column; gap:7px; }
+.exp-item { display:flex; align-items:flex-start; gap:10px; font-size:.84rem; color:var(--brown-mid); line-height:1.45; }
+.exp-dot { width:5px; height:5px; border-radius:50%; background:var(--terracotta); flex-shrink:0; margin-top:5px; }
+
+/* ── RUNNING SECTION ──────────────── */
+.run-wrap { background:var(--terracotta); padding:76px 36px; }
+.run-inner { max-width:1300px; margin:0 auto; }
+.run-wrap .sec-label { color:rgba(255,255,255,.65); }
+.run-wrap .sec-title { color:#fff; }
+.run-wrap .sec-intro { color:rgba(255,255,255,.82); }
+.marathon-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:18px; margin-top:46px; }
+.mcard { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:10px; padding:22px 18px; text-align:center; }
+.m-city { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:700; color:#fff; margin-bottom:5px; }
+.m-type { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.65); }
+.ultra-box { background:rgba(0,0,0,.12); border:1px solid rgba(255,255,255,.22); border-radius:12px; padding:28px; margin-top:28px; }
+.ultra-title { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:700; color:#fff; margin-bottom:8px; }
+.ultra-desc { font-size:.88rem; color:rgba(255,255,255,.78); line-height:1.55; margin-bottom:18px; }
+.ultra-tags { display:flex; flex-wrap:wrap; gap:10px; }
+.utag { background:rgba(255,255,255,.18); color:#fff; padding:8px 18px; border-radius:30px; font-size:.82rem; border:1px solid rgba(255,255,255,.25); }
+
+/* ── CULTURAL SECTION ──────────────── */
+.culture-wrap { background:var(--teal); padding:76px 36px; }
+.culture-inner { max-width:1300px; margin:0 auto; }
+.culture-wrap .sec-label { color:rgba(255,255,255,.65); }
+.culture-wrap .sec-title { color:#fff; }
+.culture-wrap .sec-intro { color:rgba(255,255,255,.82); }
+.moments-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:18px; margin-top:48px; }
+.mmt { background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22); border-radius:10px; padding:22px; }
+.mmt-icon { font-size:1.8rem; margin-bottom:10px; display:block; }
+.mmt-title { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:#fff; margin-bottom:6px; }
+.mmt-desc { font-size:.82rem; color:rgba(255,255,255,.72); line-height:1.52; }
+
+/* ── FOOTER ──────────────────────── */
+footer { background:var(--brown-dark); padding:52px 36px; text-align:center; }
+.ft-title { font-family:'Abril Fatface',serif; font-size:2rem; color:var(--terracotta); margin-bottom:10px; }
+.ft-sub { color:rgba(255,255,255,.45); font-size:.88rem; font-style:italic; font-family:'Playfair Display',serif; }
+.ft-divider { width:40px; height:2px; background:var(--terracotta); margin:18px auto; }
+
+/* ── REVEAL ANIMATIONS ──────────── */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .8s ease,transform .8s ease; }
+.reveal.vis { opacity:1; transform:translateY(0); }
+.reveal-d1 { transition-delay:.1s; }
+.reveal-d2 { transition-delay:.2s; }
+.reveal-d3 { transition-delay:.3s; }
+
+/* ── RESPONSIVE ──────────────────── */
+@media(max-width:700px){
+  .cont-num { font-size:4rem; }
+  .cont-header { gap:14px; }
+  .sec { padding:52px 20px; }
+  .stats-inner { gap:24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════ HERO ══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-frame"></div>
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+
+  <p class="hero-eyebrow">A Personal Journey</p>
+  <h1 class="hero-title">A Life<br><span class="accent">in Motion</span></h1>
+  <p class="hero-sub">Thirty countries. Six continents. Marathon finish lines and jungle canopies, ocean floors and mountain summits — a world explored one story at a time.</p>
+  <div class="hero-pills">
+    <span class="pill pill-solid">30+ Countries</span>
+    <span class="pill pill-solid">6 Continents</span>
+    <span class="pill pill-outline">6 Marathons</span>
+    <span class="pill pill-outline">UTMB 100-Miler</span>
+    <span class="pill pill-outline">4 Scuba Destinations</span>
+    <span class="pill pill-outline">Colorado 14ers</span>
+  </div>
+  <div class="scroll-cue">
+    <span>Explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ WORLD MAP ══════════════════════════════ -->
+<div class="map-wrap">
+  <div class="map-inner">
+    <p class="sec-label reveal">The Journey at a Glance</p>
+    <h2 class="sec-title reveal">Every Destination, Mapped</h2>
+    <p class="sec-intro reveal">Each dot is a place where time was spent, a story was lived, or a life was touched. Continents colored; connecting arcs trace the path.</p>
+    <div class="map-svg-container reveal">
+      <svg viewBox="0 0 1200 570" xmlns="http://www.w3.org/2000/svg" aria-label="World map showing visited destinations">
+        <defs>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <radialGradient id="dotG" cx="40%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#E8782D"/>
+            <stop offset="100%" stop-color="#B8521D"/>
+          </radialGradient>
+          <linearGradient id="oceanG" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#C2DBF0"/>
+            <stop offset="100%" stop-color="#A8CBE4"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Ocean -->
+        <rect width="1200" height="570" fill="url(#oceanG)"/>
+
+        <!-- ─── CONTINENT SHAPES ─── -->
+        <!-- North America -->
+        <path d="M130,68 L168,46 L210,42 L255,50 L295,62 L320,77 L342,95 L362,124 L372,160 L360,188 L338,214 L312,242 L284,268 L265,292 L250,310 L236,298 L222,272 L198,240 L170,208 L142,172 L112,138 L100,104 L110,80Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".8"/>
+        <!-- Greenland -->
+        <path d="M248,18 L290,8 L325,16 L332,36 L314,52 L280,58 L248,46Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".7"/>
+        <!-- South America -->
+        <path d="M288,295 L328,282 L372,291 L400,314 L414,348 L416,388 L408,430 L388,466 L360,492 L330,502 L302,490 L278,462 L258,426 L248,386 L252,348 L270,316Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".8"/>
+        <!-- Europe -->
+        <path d="M500,52 L528,44 L562,42 L600,46 L632,52 L660,66 L674,84 L666,106 L642,122 L612,134 L580,138 L550,132 L524,116 L508,94 L502,72Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".8"/>
+        <!-- Scandinavia -->
+        <path d="M562,42 L586,30 L616,32 L638,46 L634,62 L610,58 L586,52Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".7"/>
+        <!-- British Isles -->
+        <path d="M494,72 L512,66 L524,76 L518,96 L502,100 L492,88Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".6"/>
+        <!-- Iceland -->
+        <path d="M468,58 L494,50 L518,56 L524,72 L504,82 L478,78Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".7"/>
+        <!-- Africa -->
+        <path d="M514,138 L578,130 L638,138 L668,158 L682,186 L686,224 L680,268 L662,314 L638,356 L606,388 L570,406 L536,402 L508,380 L488,340 L476,296 L474,252 L480,210 L492,170Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".8"/>
+        <!-- Madagascar -->
+        <path d="M666,324 L676,314 L686,326 L682,348 L668,354 L658,342Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".5"/>
+        <!-- Arabia -->
+        <path d="M648,130 L698,120 L726,128 L740,150 L736,178 L718,198 L694,206 L672,196 L656,170 L648,148Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".7"/>
+        <!-- Turkey/Anatolia -->
+        <path d="M640,118 L682,110 L714,114 L730,128 L722,144 L692,150 L658,148 L640,134Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".6"/>
+        <!-- Asia (main) -->
+        <path d="M656,46 L724,34 L814,28 L912,30 L996,42 L1056,58 L1096,82 L1116,110 L1104,142 L1078,170 L1044,190 L1004,206 L964,220 L928,240 L896,260 L860,270 L820,256 L784,246 L748,230 L718,212 L686,196 L662,172 L646,144 L640,112 L646,78Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".8"/>
+        <!-- India subcontinent -->
+        <path d="M820,196 L858,190 L888,206 L892,238 L874,264 L850,278 L826,270 L808,248 L808,220Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".7"/>
+        <!-- SE Asia peninsula -->
+        <path d="M896,234 L926,228 L944,250 L938,280 L920,296 L898,288 L886,264Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".7"/>
+        <!-- Sumatra -->
+        <ellipse cx="912" cy="288" rx="28" ry="10" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".5" transform="rotate(-15,912,288)"/>
+        <!-- Borneo -->
+        <ellipse cx="960" cy="278" rx="24" ry="20" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".5"/>
+        <!-- Java/Bali -->
+        <ellipse cx="966" cy="308" rx="26" ry="8" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".5"/>
+        <!-- Bali -->
+        <ellipse cx="994" cy="313" rx="6" ry="4" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".5"/>
+        <!-- Philippines -->
+        <ellipse cx="1008" cy="248" rx="7" ry="16" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".5"/>
+        <!-- Taiwan -->
+        <ellipse cx="996" cy="208" rx="6" ry="13" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".5"/>
+        <!-- Japan -->
+        <path d="M1046,152 L1066,142 L1088,148 L1096,166 L1082,182 L1060,188 L1040,178Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".7"/>
+        <!-- Sri Lanka -->
+        <ellipse cx="862" cy="286" rx="5" ry="7" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".4"/>
+        <!-- Australia -->
+        <path d="M966,320 L1024,308 L1082,316 L1118,340 L1122,374 L1108,408 L1078,430 L1040,440 L998,428 L964,404 L948,368 L952,334Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".8"/>
+        <!-- New Zealand -->
+        <path d="M1132,398 L1144,390 L1154,404 L1148,424 L1134,428 L1126,414Z" fill="var(--map-land)" stroke="var(--map-land-stroke)" stroke-width=".5"/>
+
+        <!-- ─── DESTINATION DOTS ─── -->
+        <!-- SOUTH AMERICA -->
+        <!-- Machu Picchu area / Lima, Peru -->
+        <circle cx="338" cy="330" r="6" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Santa Cruz Trek / Huaraz, Peru -->
+        <circle cx="330" cy="315" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Arequipa / Colca Canyon, Peru -->
+        <circle cx="347" cy="344" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Rainbow Mountain, Peru -->
+        <circle cx="343" cy="350" r="4" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Amazon River / Treehouse Lodge -->
+        <circle cx="318" cy="322" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- La Paz, Bolivia -->
+        <circle cx="360" cy="348" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Salar de Uyuni, Bolivia -->
+        <circle cx="362" cy="362" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Sucre, Bolivia -->
+        <circle cx="370" cy="355" r="4" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Barranquilla / Cartagena, Colombia -->
+        <circle cx="334" cy="256" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Bogota, Colombia -->
+        <circle cx="336" cy="272" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Minca, Colombia -->
+        <circle cx="334" cy="262" r="3.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Quito, Ecuador -->
+        <circle cx="326" cy="292" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Chimborazo / Riobamba, Ecuador -->
+        <circle cx="323" cy="299" r="4" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- El Chalten, Argentina -->
+        <circle cx="344" cy="455" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Bariloche, Argentina -->
+        <circle cx="348" cy="428" r="4" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Ushuaia, Argentina -->
+        <circle cx="352" cy="473" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Torres del Paine, Chile -->
+        <circle cx="340" cy="462" r="4" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Santiago, Chile -->
+        <circle cx="346" cy="402" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Atacama, Chile -->
+        <circle cx="351" cy="370" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+
+        <!-- NORTH AMERICA -->
+        <!-- New York / Philadelphia / NJ -->
+        <circle cx="334" cy="157" r="6" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Chicago -->
+        <circle cx="290" cy="154" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Acadia / Appalachian region -->
+        <circle cx="356" cy="144" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Disneyworld, Florida -->
+        <circle cx="310" cy="196" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Boulder / Buena Vista, Colorado -->
+        <circle cx="232" cy="162" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Rocky Mountain National Park -->
+        <circle cx="225" cy="155" r="4" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Seattle -->
+        <circle cx="176" cy="134" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Los Angeles -->
+        <circle cx="188" cy="178" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Grand Canyon / Horseshoe Bend -->
+        <circle cx="208" cy="170" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Utah — Mighty Five National Parks -->
+        <circle cx="202" cy="162" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Banff / Canmore, Canada -->
+        <circle cx="198" cy="122" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Montreal, Canada -->
+        <circle cx="336" cy="140" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Guadalajara, Mexico -->
+        <circle cx="238" cy="220" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+
+        <!-- EUROPE -->
+        <!-- Paris / Chamonix / UTMB, France -->
+        <circle cx="574" cy="126" r="6" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Barcelona, Spain -->
+        <circle cx="572" cy="152" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Madrid / Toledo, Spain -->
+        <circle cx="552" cy="157" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Rome / Positano / Italian coast -->
+        <circle cx="608" cy="152" r="6" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Reykjavik, Iceland -->
+        <circle cx="490" cy="80" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Norway (wedding) -->
+        <circle cx="596" cy="98" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Munich / Oktoberfest, Germany -->
+        <circle cx="604" cy="124" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Berlin, Germany -->
+        <circle cx="610" cy="108" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Vienna / Salzburg, Austria -->
+        <circle cx="618" cy="128" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Edinburgh, Scotland -->
+        <circle cx="550" cy="98" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Istanbul, Turkey -->
+        <circle cx="660" cy="140" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+
+        <!-- ASIA -->
+        <!-- Taipei / Chiayi, Taiwan -->
+        <circle cx="994" cy="210" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Tokyo / Kyoto / Osaka / Nara, Japan -->
+        <circle cx="1064" cy="170" r="6" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Halong Bay, Vietnam -->
+        <circle cx="948" cy="222" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Thailand (elephants) -->
+        <circle cx="924" cy="246" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Singapore -->
+        <circle cx="932" cy="284" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Bali, Indonesia -->
+        <circle cx="994" cy="315" r="5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Cebu / Philippines -->
+        <circle cx="1006" cy="256" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Delhi / Agra / Lucknow, India -->
+        <circle cx="834" cy="196" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Jaisalmer / Rajasthan, India -->
+        <circle cx="810" cy="204" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+
+        <!-- AFRICA -->
+        <!-- Cape Town / road trip, South Africa -->
+        <circle cx="622" cy="400" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Drakensberg, South Africa -->
+        <circle cx="662" cy="384" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Cairo / Pyramids, Egypt -->
+        <circle cx="668" cy="190" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Marrakesh, Morocco -->
+        <circle cx="534" cy="184" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+
+        <!-- OCEANIA -->
+        <!-- Port Douglas / Great Barrier Reef, Australia -->
+        <circle cx="1072" cy="342" r="4.5" fill="url(#dotG)" filter="url(#glow)"/>
+        <!-- Sydney, Australia -->
+        <circle cx="1090" cy="400" r="5.5" fill="url(#dotG)" filter="url(#glow)"/>
+
+        <!-- ─── CONTINENT LABELS ─── -->
+        <text x="210" y="188" font-family="Georgia,serif" font-size="10.5" fill="#8B6840" opacity=".55" text-anchor="middle" font-style="italic">North America</text>
+        <text x="344" y="386" font-family="Georgia,serif" font-size="9.5" fill="#8B6840" opacity=".55" text-anchor="middle" font-style="italic">South America</text>
+        <text x="576" y="84" font-family="Georgia,serif" font-size="9.5" fill="#8B6840" opacity=".55" text-anchor="middle" font-style="italic">Europe</text>
+        <text x="578" y="290" font-family="Georgia,serif" font-size="10.5" fill="#8B6840" opacity=".55" text-anchor="middle" font-style="italic">Africa</text>
+        <text x="852" y="136" font-family="Georgia,serif" font-size="10.5" fill="#8B6840" opacity=".55" text-anchor="middle" font-style="italic">Asia</text>
+        <text x="1030" y="376" font-family="Georgia,serif" font-size="9.5" fill="#8B6840" opacity=".55" text-anchor="middle" font-style="italic">Oceania</text>
+
+        <!-- Key -->
+        <circle cx="30" cy="544" r="5.5" fill="url(#dotG)"/>
+        <text x="44" y="549" font-family="Georgia,serif" font-size="10" fill="#5C4020" opacity=".8">Visited destination</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ STATS BAR ══════════════════════════════ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><span class="stat-n" data-target="30">0</span><span class="stat-l">Countries</span></div>
+    <div class="stat"><span class="stat-n" data-target="6">0</span><span class="stat-l">Continents</span></div>
+    <div class="stat"><span class="stat-n" data-target="6">0</span><span class="stat-l">Marathons</span></div>
+    <div class="stat"><span class="stat-n" data-target="2">0</span><span class="stat-l">UTMB Races</span></div>
+    <div class="stat"><span class="stat-n" data-target="4">0</span><span class="stat-l">Scuba Destinations</span></div>
+    <div class="stat"><span class="stat-n" data-target="3">0</span><span class="stat-l">Weddings Abroad</span></div>
+    <div class="stat"><span class="stat-n" data-target="5">0</span><span class="stat-l">Utah National Parks</span></div>
+    <div class="stat"><span class="stat-n" data-target="1">0</span><span class="stat-l">100-Mile Ultra</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ SIX CHAPTERS ══════════════════════════ -->
+<section class="sec">
+  <p class="sec-label reveal">Six Ways to Travel</p>
+  <h2 class="sec-title reveal">The Chapters<br>of a Journey</h2>
+  <p class="sec-intro reveal">Every trip contained multitudes. But certain threads ran through the decades — six ways of engaging with the world that defined the whole.</p>
+
+  <div class="themes reveal">
+    <div class="tcard run">
+      <span class="tcard-icon">🏃</span>
+      <h3 class="tcard-title">On the Trail</h3>
+      <p class="tcard-desc">Marathons on five continents, an Alps ultra, and thousands of miles of backpacking across America's wild northeast. Running as a way of knowing a city from the inside out.</p>
+      <div class="chips">
+        <span class="chip">Philadelphia Marathon</span><span class="chip">Chicago Marathon</span>
+        <span class="chip">NYC Marathon</span><span class="chip">NJ Marathon</span>
+        <span class="chip">Berlin Marathon</span><span class="chip">Paris Marathon</span>
+        <span class="chip">UTMB 100-Miler</span><span class="chip">UTMB OCC 55km</span>
+        <span class="chip">Acadia National Park</span><span class="chip">Appalachian Trail</span>
+        <span class="chip">Santa Cruz Trek, Peru</span><span class="chip">Torres del Paine O Trek</span>
+        <span class="chip">Drakensberg Hiking, SA</span><span class="chip">Montreal Relay Triathlon</span>
+      </div>
+    </div>
+
+    <div class="tcard mount">
+      <span class="tcard-icon">🏔️</span>
+      <h3 class="tcard-title">Summit &amp; Sky</h3>
+      <p class="tcard-desc">An obsession with altitude — from a failed Chimborazo summit to Colorado's highest peaks, iron rungs on a Canadian cliff, and glaciers walked across at the top of the world.</p>
+      <div class="chips">
+        <span class="chip">Chimborazo Attempt</span><span class="chip">Rainbow Mountain</span>
+        <span class="chip">Mount Elbert (14er)</span><span class="chip">Colorado 14ers</span>
+        <span class="chip">Rock Climbing, RMNP</span><span class="chip">Norquay Via Ferrata</span>
+        <span class="chip">Ice Climbing, Iceland</span><span class="chip">Snowmobile, Iceland</span>
+        <span class="chip">Glacier Hike, Iceland</span><span class="chip">Glacier Hike, Patagonia</span>
+        <span class="chip">Angels Landing, Zion</span><span class="chip">White Water Rafting, CO</span>
+        <span class="chip">Colca Canyon Trek</span>
+      </div>
+    </div>
+
+    <div class="tcard ocean">
+      <span class="tcard-icon">🤿</span>
+      <h3 class="tcard-title">Beneath the Surface</h3>
+      <p class="tcard-desc">Four oceans explored underwater — coral systems on three continents, whale sharks in the Visayan Sea, and the grandest reef on Earth drifted over in slow silence.</p>
+      <div class="chips">
+        <span class="chip">Scuba Diving, Bali</span><span class="chip">Scuba Diving, South Africa</span>
+        <span class="chip">Scuba, Philippines</span><span class="chip">Whale Shark Swim, Cebu</span>
+        <span class="chip">Great Barrier Reef, Australia</span><span class="chip">Halong Bay, Vietnam</span>
+      </div>
+    </div>
+
+    <div class="tcard wild">
+      <span class="tcard-icon">🦁</span>
+      <h3 class="tcard-title">Wild Encounters</h3>
+      <p class="tcard-desc">Sleeping in the Amazon canopy, riding elephants at dawn, tracking the Big Five on safari. The world's creatures, met on their own terms in their own landscapes.</p>
+      <div class="chips">
+        <span class="chip">Amazon River Journey</span><span class="chip">Treehouse Lodge, Amazon</span>
+        <span class="chip">Rainforest Trek, Peru</span><span class="chip">Safari, South Africa</span>
+        <span class="chip">Elephant Riding, Thailand</span><span class="chip">Whale Sharks, Philippines</span>
+        <span class="chip">Camel Ride, Egypt</span><span class="chip">ATV Desert Ride, Egypt</span>
+        <span class="chip">Condors, Colca Canyon</span>
+      </div>
+    </div>
+
+    <div class="tcard culture">
+      <span class="tcard-icon">🎭</span>
+      <h3 class="tcard-title">Cultural Immersion</h3>
+      <p class="tcard-desc">Invited into other people's most sacred moments — weddings and funerals, holy months and feast days, martial arts temples and festival stages.</p>
+      <div class="chips">
+        <span class="chip">Carnival de Barranquilla</span><span class="chip">Day of the Dead, Mexico</span>
+        <span class="chip">Oktoberfest, Munich</span><span class="chip">Edinburgh Fringe</span>
+        <span class="chip">Norwegian Wedding</span><span class="chip">Rajasthan Wedding, India</span>
+        <span class="chip">Ramadan, Morocco</span><span class="chip">Judo at Kodokan, Japan</span>
+        <span class="chip">Grandparents' Funeral, Taiwan</span><span class="chip">Fencing, Sydney</span>
+        <span class="chip">Beach Soccer, Morocco</span>
+      </div>
+    </div>
+
+    <div class="tcard road">
+      <span class="tcard-icon">🛣️</span>
+      <h3 class="tcard-title">Road &amp; Horizon</h3>
+      <p class="tcard-desc">The great open-road journeys — Iceland's ring road, the Pacific Coast from Seattle to LA, the Patagonian steppe, and the silence of a Utah canyon at dusk.</p>
+      <div class="chips">
+        <span class="chip">Iceland Ring Road</span><span class="chip">Seattle → LA Road Trip</span>
+        <span class="chip">South Africa Road Trip</span><span class="chip">Utah Mighty Five Parks</span>
+        <span class="chip">Grand Canyon &amp; Horseshoe Bend</span><span class="chip">Bali Island Circuit</span>
+        <span class="chip">Salar de Uyuni Drive</span><span class="chip">Atacama Desert Route</span>
+        <span class="chip">Rajasthan Desert Drive</span><span class="chip">Patagonia Highway</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ SOUTH AMERICA ══════════════════════════ -->
+<section class="sec continent-wrap">
+  <div class="cont-header reveal">
+    <span class="cont-num">01</span>
+    <div class="cont-text">
+      <h2 class="cont-name">South America</h2>
+      <p class="cont-tag">Six countries — from the Amazon to the End of the World</p>
+    </div>
+  </div>
+  <div class="country-grid reveal">
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇵🇪</span><span class="cname">Peru</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Machu Picchu — the Inca citadel revealed at sunrise</li>
+        <li class="exp-item"><span class="exp-dot"></span>Santa Cruz Trek through the Cordillera Blanca</li>
+        <li class="exp-item"><span class="exp-dot"></span>Rainbow Mountain (Vinicunca) — mineral striations at altitude</li>
+        <li class="exp-item"><span class="exp-dot"></span>Colca Canyon — one of the world's deepest gorges</li>
+        <li class="exp-item"><span class="exp-dot"></span>Colonial Arequipa, the White City</li>
+        <li class="exp-item"><span class="exp-dot"></span>Amazon River journey by slow boat</li>
+        <li class="exp-item"><span class="exp-dot"></span>Jungle trek through the rainforest interior</li>
+        <li class="exp-item"><span class="exp-dot"></span>Stayed in a treehouse lodge above the forest canopy</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇧🇴</span><span class="cname">Bolivia</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Salar de Uyuni — the world's largest salt flat, mirror of the sky</li>
+        <li class="exp-item"><span class="exp-dot"></span>La Paz — the world's highest administrative capital</li>
+        <li class="exp-item"><span class="exp-dot"></span>Sucre — Bolivia's white colonial capital</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇨🇴</span><span class="cname">Colombia</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Carnival de Barranquilla — cumbia, costumes, and Caribbean heat</li>
+        <li class="exp-item"><span class="exp-dot"></span>Cartagena — walled city on the Caribbean coast</li>
+        <li class="exp-item"><span class="exp-dot"></span>Bogotá — cultural capital at 2,600 meters elevation</li>
+        <li class="exp-item"><span class="exp-dot"></span>Minca — village in the Sierra Nevada mountains</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇪🇨</span><span class="cname">Ecuador</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Quito — UNESCO colonial old town straddling the equator</li>
+        <li class="exp-item"><span class="exp-dot"></span>Riobamba — base town in the high Andean corridor</li>
+        <li class="exp-item"><span class="exp-dot"></span>Chimborazo climb attempt — the Earth's closest point to the sun</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇦🇷</span><span class="cname">Argentina</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>El Chaltén — trekking capital of Argentine Patagonia</li>
+        <li class="exp-item"><span class="exp-dot"></span>Glacier hike on Perito Moreno — ice as old as time</li>
+        <li class="exp-item"><span class="exp-dot"></span>Bariloche — turquoise lakes and Andean peaks</li>
+        <li class="exp-item"><span class="exp-dot"></span>Ushuaia — the city at the End of the World</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇨🇱</span><span class="cname">Chile</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Torres del Paine O Circuit — nine-day full-loop wilderness trek</li>
+        <li class="exp-item"><span class="exp-dot"></span>Santiago — capital city backed by the snow-capped Andes</li>
+        <li class="exp-item"><span class="exp-dot"></span>Atacama Desert — driest non-polar desert on Earth</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ NORTH AMERICA ══════════════════════════ -->
+<section class="sec continent-wrap">
+  <div class="cont-header reveal">
+    <span class="cont-num">02</span>
+    <div class="cont-text">
+      <h2 class="cont-name">North America</h2>
+      <p class="cont-tag">Atlantic marathons, Pacific road trips, and the mountains of home</p>
+    </div>
+  </div>
+  <div class="country-grid reveal">
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇺🇸</span><span class="cname">USA — East Coast</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Philadelphia, NYC, and NJ Marathons</li>
+        <li class="exp-item"><span class="exp-dot"></span>Multiple ultramarathons through the northeast</li>
+        <li class="exp-item"><span class="exp-dot"></span>Backpacking Acadia National Park, Maine</li>
+        <li class="exp-item"><span class="exp-dot"></span>Sections of the Appalachian Trail</li>
+        <li class="exp-item"><span class="exp-dot"></span>Disneyworld, Florida</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇺🇸</span><span class="cname">USA — Western Adventures</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Boulder &amp; Buena Vista, Colorado — base for mountain pursuits</li>
+        <li class="exp-item"><span class="exp-dot"></span>Summited Mount Elbert and multiple Colorado 14ers</li>
+        <li class="exp-item"><span class="exp-dot"></span>Intro rock climbing course, Rocky Mountain National Park</li>
+        <li class="exp-item"><span class="exp-dot"></span>White water rafting on Colorado rivers</li>
+        <li class="exp-item"><span class="exp-dot"></span>Road trip: Seattle → Los Angeles via national parks</li>
+        <li class="exp-item"><span class="exp-dot"></span>Utah Mighty Five National Parks</li>
+        <li class="exp-item"><span class="exp-dot"></span>Angels Landing hike, Zion National Park</li>
+        <li class="exp-item"><span class="exp-dot"></span>Grand Canyon and Horseshoe Bend</li>
+        <li class="exp-item"><span class="exp-dot"></span>Disneyworld (East) and West Coast national parks</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇨🇦</span><span class="cname">Canada</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Montreal Team Relay Triathlon</li>
+        <li class="exp-item"><span class="exp-dot"></span>Canmore and Banff National Park — Canadian Rockies</li>
+        <li class="exp-item"><span class="exp-dot"></span>Norquay Via Ferrata — iron-runged mountain climbing</li>
+        <li class="exp-item"><span class="exp-dot"></span>Surrounding alpine hikes and nature sites</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇲🇽</span><span class="cname">Mexico</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Day of the Dead in Guadalajara — altars, marigolds, and remembrance</li>
+        <li class="exp-item"><span class="exp-dot"></span>Guadalajara — Mexico's second city and cultural heartland</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ EUROPE ══════════════════════════ -->
+<section class="sec continent-wrap">
+  <div class="cont-header reveal">
+    <span class="cont-num">03</span>
+    <div class="cont-text">
+      <h2 class="cont-name">Europe</h2>
+      <p class="cont-tag">Festivals, ice fields, race courses, and ancient cities from the Alps to the Arctic</p>
+    </div>
+  </div>
+  <div class="country-grid reveal">
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇫🇷</span><span class="cname">France</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>UTMB OCC Race — 55km through the Alps at night</li>
+        <li class="exp-item"><span class="exp-dot"></span>Ultra-Trail du Mont Blanc — the 100-mile mountain ultra</li>
+        <li class="exp-item"><span class="exp-dot"></span>Paris Marathon through Haussmanian boulevards</li>
+        <li class="exp-item"><span class="exp-dot"></span>Paris — museums, gardens, the city itself</li>
+        <li class="exp-item"><span class="exp-dot"></span>Chamonix — base camp of the high Alps</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇪🇸</span><span class="cname">Spain</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Madrid — Prado, Gran Vía, tapas and late nights</li>
+        <li class="exp-item"><span class="exp-dot"></span>Barcelona — Gaudí, Gothic Quarter, sea and modernisme</li>
+        <li class="exp-item"><span class="exp-dot"></span>Toledo — medieval walled city perched on a cliff</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇮🇹</span><span class="cname">Italy</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Positano and the full Amalfi Coast</li>
+        <li class="exp-item"><span class="exp-dot"></span>Naples, Rome, Florence, Venice and beyond</li>
+        <li class="exp-item"><span class="exp-dot"></span>Italian Riviera and Cinque Terre coastal villages</li>
+        <li class="exp-item"><span class="exp-dot"></span>Northern lakes and historic city centers</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇮🇸</span><span class="cname">Iceland</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Ring Road trip around the entire island</li>
+        <li class="exp-item"><span class="exp-dot"></span>Ice climbing on glacial walls</li>
+        <li class="exp-item"><span class="exp-dot"></span>Snowmobile across the ice cap</li>
+        <li class="exp-item"><span class="exp-dot"></span>Glacier hike on Vatnajökull — Europe's largest glacier</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇳🇴</span><span class="cname">Norway</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Attended a local Norwegian wedding among the fjords</li>
+        <li class="exp-item"><span class="exp-dot"></span>Norwegian countryside and Scandinavian way of life</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇩🇪</span><span class="cname">Germany</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Oktoberfest in Munich — the world's largest folk festival</li>
+        <li class="exp-item"><span class="exp-dot"></span>Berlin Marathon through reunified streets</li>
+        <li class="exp-item"><span class="exp-dot"></span>Berlin — history, street art, and the weight of memory</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇦🇹</span><span class="cname">Austria</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Salzburg — Mozart's birthplace, baroque old town</li>
+        <li class="exp-item"><span class="exp-dot"></span>Vienna — imperial palaces, Ringstrasse, concert halls</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><span class="cname">Scotland</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Edinburgh Fringe Festival — the world's largest arts event</li>
+        <li class="exp-item"><span class="exp-dot"></span>Edinburgh Old Town, the Castle, the Royal Mile</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ ASIA ══════════════════════════ -->
+<section class="sec continent-wrap">
+  <div class="cont-header reveal">
+    <span class="cont-num">04</span>
+    <div class="cont-text">
+      <h2 class="cont-name">Asia</h2>
+      <p class="cont-tag">Judo halls and funeral rites, whale sharks and salt-rimmed temple steps</p>
+    </div>
+  </div>
+  <div class="country-grid reveal">
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇹🇼</span><span class="cname">Taiwan</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Traveled all over the island, north to south</li>
+        <li class="exp-item"><span class="exp-dot"></span>Family in Taipei — roots revisited and reconnected</li>
+        <li class="exp-item"><span class="exp-dot"></span>Grandfather and grandmother's funeral in southwest Taiwan</li>
+        <li class="exp-item"><span class="exp-dot"></span>Care center visits in Chiayi — presence as a gift</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇯🇵</span><span class="cname">Japan</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Judo training at the Kodokan — birthplace of the art, 1882</li>
+        <li class="exp-item"><span class="exp-dot"></span>Tokyo — neon and tradition in perfect counterpoint</li>
+        <li class="exp-item"><span class="exp-dot"></span>Osaka — Japan's street food capital</li>
+        <li class="exp-item"><span class="exp-dot"></span>Nara — ancient deer park and towering temple gates</li>
+        <li class="exp-item"><span class="exp-dot"></span>Kyoto — shrines, geisha districts, bamboo groves, maple canopies</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇻🇳</span><span class="cname">Vietnam</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Halong Bay — limestone karsts rising from emerald water</li>
+        <li class="exp-item"><span class="exp-dot"></span>Overnight cruise through the bay at dusk and dawn</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇹🇭</span><span class="cname">Thailand</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Elephant riding through the Thai jungle at dawn</li>
+        <li class="exp-item"><span class="exp-dot"></span>Temples, night markets, and the spice of Thai food culture</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇸🇬</span><span class="cname">Singapore</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>The city-state where four cultures converge at every meal</li>
+        <li class="exp-item"><span class="exp-dot"></span>Gardens by the Bay, hawker centers, colonial district</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇮🇩</span><span class="cname">Bali, Indonesia</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Scuba diving in Bali's warm, reef-rich waters</li>
+        <li class="exp-item"><span class="exp-dot"></span>Broadly exploring the island — rice terraces, temples, villages</li>
+        <li class="exp-item"><span class="exp-dot"></span>From Ubud's jungle to Uluwatu's cliff-top temples</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇵🇭</span><span class="cname">Philippines</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Scuba diving in some of the world's richest waters</li>
+        <li class="exp-item"><span class="exp-dot"></span>Swimming with whale sharks — the ocean's gentle giants</li>
+        <li class="exp-item"><span class="exp-dot"></span>Cebu — island life, marine biodiversity, and deep blue</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇮🇳</span><span class="cname">India</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Attended a friend's wedding in Rajasthan — days of ceremony</li>
+        <li class="exp-item"><span class="exp-dot"></span>Jaisalmer — the Golden City and Thar Desert dunes</li>
+        <li class="exp-item"><span class="exp-dot"></span>Agra — the Taj Mahal at first light</li>
+        <li class="exp-item"><span class="exp-dot"></span>Delhi — Old and New, Mughal grandeur to modern sprawl</li>
+        <li class="exp-item"><span class="exp-dot"></span>Lucknow — nawabi culture, architecture, and kebabs</li>
+        <li class="exp-item"><span class="exp-dot"></span>Rajasthan road journey — forts, palaces, camels at sunset</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇹🇷</span><span class="cname">Turkey</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Istanbul — where two continents face each other across the Bosphorus</li>
+        <li class="exp-item"><span class="exp-dot"></span>Hagia Sophia, Grand Bazaar, Galata, the Golden Horn</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ AFRICA ══════════════════════════ -->
+<section class="sec continent-wrap">
+  <div class="cont-header reveal">
+    <span class="cont-num">05</span>
+    <div class="cont-text">
+      <h2 class="cont-name">Africa</h2>
+      <p class="cont-tag">Safaris, ancient wonders, desert silence, and Ramadan evenings in the medina</p>
+    </div>
+  </div>
+  <div class="country-grid reveal">
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇿🇦</span><span class="cname">South Africa</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Safari — tracking the Big Five in open bushveld</li>
+        <li class="exp-item"><span class="exp-dot"></span>Scuba diving along the South African coast</li>
+        <li class="exp-item"><span class="exp-dot"></span>Cross-country road trip across diverse landscapes</li>
+        <li class="exp-item"><span class="exp-dot"></span>Hiking the Drakensberg Mountains</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇪🇬</span><span class="cname">Egypt</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Camel ride across the desert sand</li>
+        <li class="exp-item"><span class="exp-dot"></span>The Pyramids of Giza and the Sphinx — 4,500 years old</li>
+        <li class="exp-item"><span class="exp-dot"></span>ATV adventure across the desert dunes</li>
+        <li class="exp-item"><span class="exp-dot"></span>Cairo — five millennia of history layered in noise and dust</li>
+      </ul>
+    </div>
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇲🇦</span><span class="cname">Morocco</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>There for Ramadan — silence by day, communal joy by night</li>
+        <li class="exp-item"><span class="exp-dot"></span>Pickup soccer on a Moroccan beach with locals</li>
+        <li class="exp-item"><span class="exp-dot"></span>Marrakesh — medinas, souks, Djemaa el-Fna at dusk</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ OCEANIA ══════════════════════════ -->
+<section class="sec continent-wrap">
+  <div class="cont-header reveal">
+    <span class="cont-num">06</span>
+    <div class="cont-text">
+      <h2 class="cont-name">Oceania</h2>
+      <p class="cont-tag">Reefs, fencing sabers, and the world's oldest living ecosystem</p>
+    </div>
+  </div>
+  <div class="country-grid reveal">
+    <div class="ccard">
+      <div class="ccard-head"><span class="cflag">🇦🇺</span><span class="cname">Australia</span></div>
+      <ul class="exp-list">
+        <li class="exp-item"><span class="exp-dot"></span>Port Douglas — gateway town to the Great Barrier Reef</li>
+        <li class="exp-item"><span class="exp-dot"></span>Sydney — Opera House, harbour bridge, Bondi surf</li>
+        <li class="exp-item"><span class="exp-dot"></span>Scuba diving the Great Barrier Reef — 2,300 km of living coral</li>
+        <li class="exp-item"><span class="exp-dot"></span>Fencing at the Sydney Sabre Center</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════ RUNNING ══════════════════════════ -->
+<div class="run-wrap">
+  <div class="run-inner">
+    <p class="sec-label">Miles Upon Miles</p>
+    <h2 class="sec-title">The Marathon Chapter</h2>
+    <p class="sec-intro">Running as a way of knowing a place — six World Marathon Majors, multiple ultras, and thousands of trail miles from Maine to Patagonia.</p>
+    <div class="marathon-grid">
+      <div class="mcard"><p class="m-city">Philadelphia</p><p class="m-type">Marathon</p></div>
+      <div class="mcard"><p class="m-city">Chicago</p><p class="m-type">World Major</p></div>
+      <div class="mcard"><p class="m-city">New York City</p><p class="m-type">World Major</p></div>
+      <div class="mcard"><p class="m-city">New Jersey</p><p class="m-type">Marathon</p></div>
+      <div class="mcard"><p class="m-city">Berlin</p><p class="m-type">World Major</p></div>
+      <div class="mcard"><p class="m-city">Paris</p><p class="m-type">World Major</p></div>
+    </div>
+    <div class="ultra-box">
+      <p class="ultra-title">Beyond 26.2 — Ultra Distance</p>
+      <p class="ultra-desc">When the marathon wasn't enough, the trails called. Multiple ultramarathons across the American northeast, culminating in the world's most famous mountain ultra through the Alps of France, Italy, and Switzerland.</p>
+      <div class="ultra-tags">
+        <span class="utag">🏔️ UTMB Ultra-Trail du Mont Blanc — 100 Miles</span>
+        <span class="utag">⛰️ UTMB OCC — 55km Alpine Race</span>
+        <span class="utag">🌲 Northeast US Ultramarathons</span>
+        <span class="utag">🚵 Montreal Team Relay Triathlon</span>
+        <span class="utag">🥾 Appalachian Trail Sections</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ CULTURAL MOMENTS ══════════════════════════ -->
+<div class="culture-wrap">
+  <div class="culture-inner">
+    <p class="sec-label">Human Connections</p>
+    <h2 class="sec-title">Where It Got Personal</h2>
+    <p class="sec-intro">The moments that went beyond sightseeing — invited into ceremonies, festivals, and rituals that belong to someone else's world, welcomed in anyway.</p>
+    <div class="moments-grid">
+      <div class="mmt">
+        <span class="mmt-icon">💃</span>
+        <p class="mmt-title">Carnival de Barranquilla, Colombia</p>
+        <p class="mmt-desc">Latin America's second-largest carnival — four days of cumbia, mapalé, and color on Colombia's Caribbean coast.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">🪦</span>
+        <p class="mmt-title">Day of the Dead, Guadalajara</p>
+        <p class="mmt-desc">Marigold altars, candles, and the Mexican belief that death is a homecoming rather than an ending.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">🍺</span>
+        <p class="mmt-title">Oktoberfest, Munich</p>
+        <p class="mmt-desc">Lederhosen, steins, and the full oompah-band spectacle of Bavaria's world-famous folk festival.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">🎭</span>
+        <p class="mmt-title">Edinburgh Fringe Festival</p>
+        <p class="mmt-desc">The world's largest arts festival — every genre, every venue, every midnight act on the Royal Mile.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">💒</span>
+        <p class="mmt-title">Wedding in Norway</p>
+        <p class="mmt-desc">A local Norwegian wedding in fjord country — tradition, wildflowers, and midnight sun celebration.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">🪔</span>
+        <p class="mmt-title">Wedding in Rajasthan, India</p>
+        <p class="mmt-desc">A friend's wedding across multiple days in the desert state — elephant processions, saris, and golden-hour ceremony.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">🌙</span>
+        <p class="mmt-title">Ramadan in Morocco</p>
+        <p class="mmt-desc">Marrakesh during the holy month — medina silence by day, extraordinary communal joy at iftar.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">🥋</span>
+        <p class="mmt-title">Judo at Kodokan, Tokyo</p>
+        <p class="mmt-desc">Training on the tatami at judo's founding institute, the Kodokan — established by Jigoro Kano in 1882.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">🕯️</span>
+        <p class="mmt-title">Grandparents' Funeral, Taiwan</p>
+        <p class="mmt-desc">Honoring grandparents with traditional ceremony in their home region — family, incense, and deep ancestral roots.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">⚔️</span>
+        <p class="mmt-title">Fencing at Sydney Sabre Center</p>
+        <p class="mmt-desc">Trading touches with local fencers in Sydney — sport as an instant doorway into an unexpected community.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">⚽</span>
+        <p class="mmt-title">Beach Soccer in Morocco</p>
+        <p class="mmt-desc">A pickup game with Moroccan locals — the universal language of an open field and a moving ball.</p>
+      </div>
+      <div class="mmt">
+        <span class="mmt-icon">🐘</span>
+        <p class="mmt-title">Elephant Riding, Thailand</p>
+        <p class="mmt-desc">Riding through the Thai jungle on the back of an elephant — the ancient and the present, briefly touching.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <p class="ft-title">A Life in Motion</p>
+  <div class="ft-divider"></div>
+  <p class="ft-sub">30 countries · 6 continents · Countless stories still being written</p>
+  <p class="ft-sub" style="margin-top:8px;">From Chatham, NJ — and everywhere in between</p>
+</footer>
+
+<script>
+// ─ Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+reveals.forEach(r => obs.observe(r));
+
+// ─ Counter animation
+function animateCount(el) {
+  const target = parseInt(el.dataset.target);
+  const dur = 1800;
+  const start = performance.now();
+  const update = t => {
+    const p = Math.min((t - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(eased * target);
+    if (p < 1) requestAnimationFrame(update);
+    else el.textContent = (el === document.querySelector('[data-target="30"]')) ? '30+' : target;
+  };
+  requestAnimationFrame(update);
+}
+const statEls = document.querySelectorAll('.stat-n');
+const statObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ animateCount(e.target); statObs.unobserve(e.target); } });
+}, { threshold: 0.5 });
+statEls.forEach(n => statObs.observe(n));
+</script>
+</body>
+</html>
